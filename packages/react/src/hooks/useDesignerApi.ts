@@ -2,7 +2,7 @@ import {
 	type ActionMeta,
 	type DesignDocument,
 	denormalize,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useCallback, useContext } from "react";
 import { DesignerContext } from "../context/DesignerContext";
 import { type NewAnnotation, useAnnotations } from "./useAnnotations";
@@ -11,7 +11,7 @@ import type { Action } from "./useDesigner";
 import { useTokens } from "./useTokens";
 
 /** Everything about a design, as JSON: what an agent reads, or what a link would load. */
-export type { DesignDocument } from "@design-ui/core";
+export type { DesignDocument } from "@reallygoodwork/design-ui-core";
 
 /**
  * The editor for hosts and agents: make changes that say who and why, leave

@@ -79,7 +79,7 @@ social videos: "Let AI edit your designs without wrecking them."
   portrait as a recorder exports a wide window, the camera pushing in on each
   moment, and a one-line caption in a lower third.
 - The editor is drawn, not mounted, so the whole app fits the frame. The
-  refusals are real: every message is what `@design-ui/core`'s rules engine
+  refusals are real: every message is what `@reallygoodwork/design-ui-core`'s rules engine
   says when the agent's action is checked (`attempt()` in the script), and a
   console error says if the rules stop telling this story.
 - Gate: two lines are kept on purpose. A desktop window in a 4:5 frame is

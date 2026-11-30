@@ -1,4 +1,4 @@
-import type { Layer } from "@design-ui/react";
+import type { Layer } from "@reallygoodwork/design-ui-react";
 import {
 	ActionBorderRadius,
 	ActionOpacity,
@@ -9,7 +9,7 @@ import {
 	type TransitionConfig,
 	transitionToCss,
 	useSelectedLayers,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { IconSquare, IconWaveSine } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
 import { Sandbox } from "../../src/docs/Sandbox";

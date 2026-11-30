@@ -1,4 +1,4 @@
-import type { Layer } from "@design-ui/react";
+import type { Layer } from "@reallygoodwork/design-ui-react";
 import {
 	ActionLayout,
 	DesignerPane,
@@ -11,7 +11,7 @@ import {
 	useLayers,
 	useLayerTypes,
 	useTokens,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { IconLayoutGrid } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 import { Sandbox } from "../../src/docs/Sandbox";

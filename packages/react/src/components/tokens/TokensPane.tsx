@@ -6,7 +6,7 @@ import {
 	type TokenTier,
 	type TokenType,
 	tokenFromCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconAlertOctagon,
 	IconAlertTriangle,

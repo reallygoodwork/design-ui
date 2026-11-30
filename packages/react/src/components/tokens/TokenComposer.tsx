@@ -5,7 +5,7 @@ import {
 	referencesOf,
 	resolveTokenValue,
 	type TokenType,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconCheck, IconPlus, IconX } from "@tabler/icons-react";
 import { useMemo, useRef, useState } from "react";
 import { modeAt, useTokens } from "../../hooks/useTokens";

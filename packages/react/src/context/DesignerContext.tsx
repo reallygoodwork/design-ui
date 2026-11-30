@@ -1,4 +1,4 @@
-import type { Role, Rule } from "@design-ui/core";
+import type { Role, Rule } from "@reallygoodwork/design-ui-core";
 import { createContext, type ReactNode } from "react";
 import { type DesignerStore, useDesigner } from "../hooks/useDesigner";
 import type { Breakpoint, CSSVars, Layer, LayerType } from "../lib/Types";

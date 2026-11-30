@@ -1,5 +1,8 @@
 import { Popover } from "@base-ui/react/popover";
-import { tokenCssValue, tokenFromCssValue } from "@design-ui/core";
+import {
+	tokenCssValue,
+	tokenFromCssValue,
+} from "@reallygoodwork/design-ui-core";
 import { IconLink, IconLinkOff, IconX } from "@tabler/icons-react";
 import { useState } from "react";
 import { useAnyEditable } from "../../hooks/useAllowed";

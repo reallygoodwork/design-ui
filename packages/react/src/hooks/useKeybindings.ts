@@ -1,4 +1,8 @@
-import { buildLayerIndex, getEffectiveStyles, getLayer } from "@design-ui/core";
+import {
+	buildLayerIndex,
+	getEffectiveStyles,
+	getLayer,
+} from "@reallygoodwork/design-ui-core";
 import { useEffect, useRef } from "react";
 import {
 	isControlTarget,

@@ -8,7 +8,7 @@ import {
 	type Role,
 	type Rule,
 	type State,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { Breakpoint, CSSVars, Layer, LayerType } from "../lib/Types";
 

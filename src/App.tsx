@@ -3,7 +3,7 @@ import {
 	calculateBoundingBox,
 	type Role,
 	tokenCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	ActivityPane,
 	AnnotationLayer,
@@ -34,7 +34,7 @@ import {
 	useDesignerApi,
 	useSelectedBreakpoint,
 	useTokens,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { useEffect, useState } from "react";
 import { demoAnnotations } from "./demo/annotations";
 import { demoBreakpoints, demoLayers, demoRules } from "./demo/design";

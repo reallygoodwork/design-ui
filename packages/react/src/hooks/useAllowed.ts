@@ -6,7 +6,7 @@ import {
 	effectiveRole,
 	type Rejection,
 	type RulesContext,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { createContext, useContext, useMemo } from "react";
 import { useDesignerSelector } from "./useDesignerSelector";
 

@@ -9,7 +9,7 @@ import {
 	checkDocument,
 	type DesignDocument,
 	rulesSchema,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Launch, toHtml } from "./Delivery";

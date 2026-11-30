@@ -5,7 +5,7 @@ import {
 	normalize,
 	type Rule,
 	type RulesContext,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconLock } from "@tabler/icons-react";
 import { type Act, Camera, type Rect, Segmented, Stage, Window } from "../kit";
 import { countLoop } from "../shared";
@@ -15,7 +15,7 @@ import "./roles.css";
 // One page handed from a builder to an editor. The builder changes the
 // title's size; the role switches; the same controls lock, except color;
 // the editor rewrites the words, and a size change is refused. What locks
-// and what the refusal says come from the rules engine in @design-ui/core.
+// and what the refusal says come from the rules engine in @reallygoodwork/design-ui-core.
 
 // ---------------------------------------------------------------------------
 // The rule, and what it means for each role

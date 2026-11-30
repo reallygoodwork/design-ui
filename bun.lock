@@ -5,9 +5,9 @@
       "name": "design-ui",
       "dependencies": {
         "@base-ui/react": "^1.9.0",
-        "@design-ui/core": "workspace:*",
-        "@design-ui/mcp": "workspace:*",
-        "@design-ui/react": "workspace:*",
+        "@reallygoodwork/design-ui-core": "workspace:*",
+        "@reallygoodwork/design-ui-mcp": "workspace:*",
+        "@reallygoodwork/design-ui-react": "workspace:*",
         "@tabler/icons-react": "^3.50.0",
         "@tailwindcss/vite": "^4.3.4",
         "@xyflow/react": "^12.12.1",
@@ -46,7 +46,7 @@
       },
     },
     "packages/core": {
-      "name": "@design-ui/core",
+      "name": "@reallygoodwork/design-ui-core",
       "version": "0.1.0",
       "dependencies": {
         "culori": "^4.0.2",
@@ -54,24 +54,24 @@
       },
     },
     "packages/mcp": {
-      "name": "@design-ui/mcp",
+      "name": "@reallygoodwork/design-ui-mcp",
       "version": "0.1.0",
       "bin": {
         "design-ui-mcp": "./dist/cli.js",
       },
       "dependencies": {
-        "@design-ui/core": "0.1.0",
         "@modelcontextprotocol/sdk": "^1.32.2",
+        "@reallygoodwork/design-ui-core": "0.1.0",
         "ws": "^8.22.2",
         "zod": "^4",
       },
     },
     "packages/react": {
-      "name": "@design-ui/react",
+      "name": "@reallygoodwork/design-ui-react",
       "version": "0.1.0",
       "dependencies": {
         "@base-ui/react": "^1.9.0",
-        "@design-ui/core": "0.1.0",
+        "@reallygoodwork/design-ui-core": "0.1.0",
         "@tabler/icons-react": "^3.50.0",
         "@xyflow/react": "^12.12.1",
         "cmdk": "^1.1.1",
@@ -177,12 +177,6 @@
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.2", "", {}, "sha512-OoKoR0f76dCY666JlcbhmVTs2drYj1GUXZTYTcbUgJjh9Nv41aFfZ21bPQTERm5+L5cBDo466NltB2lplS5GBw=="],
 
     "@daybrush/utils": ["@daybrush/utils@1.13.0", "", {}, "sha512-ALK12C6SQNNHw1enXK+UO8bdyQ+jaWNQ1Af7Z3FNxeAwjYhQT7do+TRE4RASAJ3ObaS2+TJ7TXR3oz2Gzbw0PQ=="],
-
-    "@design-ui/core": ["@design-ui/core@workspace:packages/core"],
-
-    "@design-ui/mcp": ["@design-ui/mcp@workspace:packages/mcp"],
-
-    "@design-ui/react": ["@design-ui/react@workspace:packages/react"],
 
     "@egjs/agent": ["@egjs/agent@2.4.4", "", {}, "sha512-cvAPSlUILhBBOakn2krdPnOGv5hAZq92f1YHxYcfu0p7uarix2C6Ia3AVizpS1SGRZGiEkIS5E+IVTLg1I2Iog=="],
 
@@ -303,6 +297,12 @@
     "@radix-ui/react-use-layout-effect": ["@radix-ui/react-use-layout-effect@1.1.1", "", { "peerDependencies": { "@types/react": "*", "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc" }, "optionalPeers": ["@types/react"] }, "sha512-RbJRS4UWQFkzHTTwVymMTUv8EqYhOp8dOOviLj2ugtTiXRaRQS7GLGxZTLL1jWhMeoSCf5zmcZkqTl9IiYfXcQ=="],
 
     "@react-types/shared": ["@react-types/shared@3.37.0", "", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1" } }, "sha512-VNlZuifu4tHdxWPfHvoMfKsHA9kVTCGkduv5vKVTdinm8wHFJNhyVB5RzIMiRFj0q3RKoCbP68u2zaoBSiFueg=="],
+
+    "@reallygoodwork/design-ui-core": ["@reallygoodwork/design-ui-core@workspace:packages/core"],
+
+    "@reallygoodwork/design-ui-mcp": ["@reallygoodwork/design-ui-mcp@workspace:packages/mcp"],
+
+    "@reallygoodwork/design-ui-react": ["@reallygoodwork/design-ui-react@workspace:packages/react"],
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.0-beta.27", "", {}, "sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA=="],
 

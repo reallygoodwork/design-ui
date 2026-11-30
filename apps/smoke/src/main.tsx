@@ -9,7 +9,7 @@ import {
 	type Layer,
 	loadDocument,
 	type Rule,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	DesignActionPanel,
 	Designer,
@@ -22,8 +22,8 @@ import {
 	DesignView,
 	PaneLayerTree,
 	useDesignerApi,
-} from "@design-ui/react";
-import "@design-ui/react/styles.css";
+} from "@reallygoodwork/design-ui-react";
+import "@reallygoodwork/design-ui-react/styles.css";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 

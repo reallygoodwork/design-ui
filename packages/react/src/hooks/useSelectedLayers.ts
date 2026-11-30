@@ -1,4 +1,4 @@
-import { buildLayerIndex } from "@design-ui/core";
+import { buildLayerIndex } from "@reallygoodwork/design-ui-core";
 import { useMemo } from "react";
 import type { Layer } from "../lib/Types";
 import { useDesignerSelector } from "./useDesignerSelector";

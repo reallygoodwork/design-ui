@@ -8,7 +8,7 @@ import {
 	resolveToken,
 	scanCssVariables,
 	type Token,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useMemo, useState } from "react";
 import { useTokens } from "../../hooks/useTokens";
 import { cn } from "../../lib/cn";

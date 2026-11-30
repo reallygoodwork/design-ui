@@ -1,4 +1,4 @@
-import { aliasOf } from "@design-ui/core";
+import { aliasOf } from "@reallygoodwork/design-ui-core";
 import { useEffect, useState } from "react";
 import { useDesignerContext } from "../hooks/useDesignerContext";
 import { useGoogleFonts } from "../hooks/useGoogleFonts";

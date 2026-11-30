@@ -1,5 +1,12 @@
-import { type DesignDocument, loadDocument } from "@design-ui/core";
-import { Designer, DesignerHeader, useDesignerApi } from "@design-ui/react";
+import {
+	type DesignDocument,
+	loadDocument,
+} from "@reallygoodwork/design-ui-core";
+import {
+	Designer,
+	DesignerHeader,
+	useDesignerApi,
+} from "@reallygoodwork/design-ui-react";
 import type { ReactNode } from "react";
 
 // Check a saved file before using it: old versions are migrated, and a

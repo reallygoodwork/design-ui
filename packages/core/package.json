@@ -1,8 +1,18 @@
 {
-	"name": "@design-ui/core",
-	"version": "0.1.0",
-	"private": true,
+	"name": "@reallygoodwork/design-ui-core",
+	"version": "0.1.1",
 	"description": "The design format: document types, actions, rules, validation, tokens and export, with no UI.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/reallygoodwork/design-ui.git",
+		"directory": "packages/core"
+	},
+	"homepage": "https://github.com/reallygoodwork/design-ui#readme",
+	"bugs": "https://github.com/reallygoodwork/design-ui/issues",
+	"publishConfig": {
+		"access": "public"
+	},
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
@@ -16,10 +26,12 @@
 	"files": [
 		"dist/**/*.js",
 		"dist/**/*.d.ts",
-		"schema/*.json"
+		"schema/*.json",
+		"README.md"
 	],
 	"scripts": {
-		"build": "vite build && tsc -p tsconfig.build.json"
+		"build": "vite build && tsc -p tsconfig.build.json",
+		"prepublishOnly": "echo \"Packages publish from GitHub Actions when a version bump is merged. See Publishing in the README.\" && exit 1"
 	},
 	"dependencies": {
 		"culori": "^4.0.2",

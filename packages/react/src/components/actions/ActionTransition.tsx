@@ -9,7 +9,7 @@ import {
 	type TransitionConfig,
 	type TransitionType,
 	transitionToCss,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconPlayerPlay } from "@tabler/icons-react";
 import { useMemo, useRef, useState } from "react";
 import { useBreakpointCssGroup } from "../../hooks/useBreakpointCss";

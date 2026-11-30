@@ -3,7 +3,7 @@ import {
 	type Layer,
 	type Rule,
 	tokenCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 
 /** The demo's design: one page shown at three widths. */
 export const demoLayers: Layer[] = [

@@ -7,7 +7,7 @@ import {
 	type Token,
 	type TokenTier,
 	type TokenType,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconArrowsDiagonal,
 	IconArrowsDiagonalMinimize2,

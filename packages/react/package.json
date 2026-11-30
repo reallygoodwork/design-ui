@@ -1,8 +1,18 @@
 {
-	"name": "@design-ui/react",
-	"version": "0.1.0",
-	"private": true,
+	"name": "@reallygoodwork/design-ui-react",
+	"version": "0.1.1",
 	"description": "React components for an editor that works on the design format: canvas, layer tree, style controls, tokens, rules and activity.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/reallygoodwork/design-ui.git",
+		"directory": "packages/react"
+	},
+	"homepage": "https://github.com/reallygoodwork/design-ui#readme",
+	"bugs": "https://github.com/reallygoodwork/design-ui/issues",
+	"publishConfig": {
+		"access": "public"
+	},
 	"type": "module",
 	"sideEffects": [
 		"*.css"
@@ -18,20 +28,22 @@
 	"files": [
 		"dist/**/*.js",
 		"dist/**/*.d.ts",
-		"styles.css"
+		"styles.css",
+		"README.md"
 	],
 	"scripts": {
 		"build": "bun run build:js && bun run build:types && bun run build:css",
 		"build:js": "vite build",
 		"build:types": "tsc -p tsconfig.build.json",
-		"build:css": "bun scripts/build-css.ts"
+		"build:css": "bun scripts/build-css.ts",
+		"prepublishOnly": "echo \"Packages publish from GitHub Actions when a version bump is merged. See Publishing in the README.\" && exit 1"
 	},
 	"peerDependencies": {
 		"react": "^18.2.0 || ^19.0.0",
 		"react-dom": "^18.2.0 || ^19.0.0"
 	},
 	"dependencies": {
-		"@design-ui/core": "0.1.0",
+		"@reallygoodwork/design-ui-core": "0.1.1",
 		"@base-ui/react": "^1.9.0",
 		"@tabler/icons-react": "^3.50.0",
 		"@xyflow/react": "^12.12.1",

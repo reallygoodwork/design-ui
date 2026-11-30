@@ -1,4 +1,4 @@
-import { SliderActionControl } from "@design-ui/react";
+import { SliderActionControl } from "@reallygoodwork/design-ui-react";
 
 export const WeightSlider = () => (
 	<SliderActionControl

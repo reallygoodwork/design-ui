@@ -1,4 +1,4 @@
-import { sortBreakpointsByWidth } from "@design-ui/core";
+import { sortBreakpointsByWidth } from "@reallygoodwork/design-ui-core";
 import type React from "react";
 import { memo, useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";

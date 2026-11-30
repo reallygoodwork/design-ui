@@ -12,7 +12,7 @@ import {
 	type TokenMode,
 	type TokenType,
 	tokenFromCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	createContext,
 	type ReactNode,

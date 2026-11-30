@@ -1,9 +1,9 @@
-import type { Annotation, Token } from "@design-ui/core";
+import type { Annotation, Token } from "@reallygoodwork/design-ui-core";
 import {
 	type ChangeEntry,
 	revertWrites,
 	sortBreakpointsByWidth,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconArrowBackUp,
 	IconCopy,

@@ -1,5 +1,9 @@
-import { type DesignDocument, exportPage, loadDocument } from "@design-ui/core";
-import { DesignView } from "@design-ui/react";
+import {
+	type DesignDocument,
+	exportPage,
+	loadDocument,
+} from "@reallygoodwork/design-ui-core";
+import { DesignView } from "@reallygoodwork/design-ui-react";
 
 // In a React app: render a saved design, styled per breakpoint and theme.
 export const Launch = ({ file }: { file: unknown }) => {

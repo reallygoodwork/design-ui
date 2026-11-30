@@ -2,7 +2,7 @@ import {
 	ActionPopover,
 	NumericActionControl,
 	useSelectedLayers,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 
 export const SpacingPopover = () => {
 	const [layer] = useSelectedLayers();

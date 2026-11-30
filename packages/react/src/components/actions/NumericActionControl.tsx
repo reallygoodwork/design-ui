@@ -1,4 +1,4 @@
-import type { TokenType } from "@design-ui/core";
+import type { TokenType } from "@reallygoodwork/design-ui-core";
 import type { ReactNode } from "react";
 import { usePropertyAccess } from "../../hooks/useAllowed";
 import { useBreakpointCss } from "../../hooks/useBreakpointCss";

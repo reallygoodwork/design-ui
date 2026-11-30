@@ -1,4 +1,7 @@
-import { exportHtml, type RenderableDocument } from "@design-ui/core";
+import {
+	exportHtml,
+	type RenderableDocument,
+} from "@reallygoodwork/design-ui-core";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { breakpoints } from "../test/fixtures";

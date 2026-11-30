@@ -1,7 +1,7 @@
 import {
 	applyCssVars as applyCssVarsToStyle,
 	type SupportedCssProperty,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import type { CSSProperties } from "react";
 
 export {
@@ -9,7 +9,7 @@ export {
 	isSupportedCssVar,
 	type SupportedCssProperty,
 	withoutTransitions,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 
 /** `applyCssVars` from core, typed for React's `style` prop. */
 export const applyCssVars = (

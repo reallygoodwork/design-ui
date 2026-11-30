@@ -3,7 +3,7 @@ import {
 	type CurvePoint,
 	type SpringParams,
 	sampleSpring,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useMemo, useRef } from "react";
 
 const WIDTH = 224;

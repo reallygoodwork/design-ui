@@ -1,5 +1,9 @@
-import { getEffectiveStyles, type Rule } from "@design-ui/core";
-import type { Breakpoint, Layer, LayerType } from "@design-ui/react";
+import { getEffectiveStyles, type Rule } from "@reallygoodwork/design-ui-core";
+import type {
+	Breakpoint,
+	Layer,
+	LayerType,
+} from "@reallygoodwork/design-ui-react";
 import {
 	cn,
 	DesignerProvider,
@@ -11,7 +15,7 @@ import {
 	useLayers,
 	useLayerTypes,
 	useSelectedLayers,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { Fragment, type ReactNode, useEffect } from "react";
 import { Code } from "./Code";
 

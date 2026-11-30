@@ -1,4 +1,4 @@
-import type { Breakpoint, Layer } from "@design-ui/react";
+import type { Breakpoint, Layer } from "@reallygoodwork/design-ui-react";
 import {
 	DesignActionPanel,
 	Designer,
@@ -10,7 +10,7 @@ import {
 	DesignPanel,
 	DesignToolbarContainer,
 	PaneLayerTree,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 
 const layers: Layer[] = [
 	{ id: "1", type: "text", name: "Title", value: "Hello" },

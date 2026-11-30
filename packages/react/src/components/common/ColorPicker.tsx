@@ -11,7 +11,7 @@ import {
 	hsvaToString,
 	hsvToBytes,
 	parseToHsva,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_COLOR: Hsva = { h: 0, s: 0, v: 0, a: 1 };

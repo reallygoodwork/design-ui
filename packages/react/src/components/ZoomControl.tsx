@@ -1,5 +1,5 @@
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { calculateBoundingBox } from "@design-ui/core";
+import { calculateBoundingBox } from "@reallygoodwork/design-ui-core";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useDesignerAction } from "../hooks/useDesignerAction";
 import { useDesignerSelector } from "../hooks/useDesignerSelector";

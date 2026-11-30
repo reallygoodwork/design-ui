@@ -1,4 +1,4 @@
-import { textLayer } from "@design-ui/core";
+import { textLayer } from "@reallygoodwork/design-ui-core";
 import { IconTypography } from "@tabler/icons-react";
 import { applyCssVars } from "../cssPropertyMapping";
 import type { LayerType, LayerWithStyles } from "../Types";

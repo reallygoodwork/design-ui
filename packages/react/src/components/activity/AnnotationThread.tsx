@@ -1,4 +1,4 @@
-import type { Actor } from "@design-ui/core";
+import type { Actor } from "@reallygoodwork/design-ui-core";
 import {
 	AGENT,
 	ANNOTATION_KINDS,
@@ -6,7 +6,7 @@ import {
 	type AnnotationKind,
 	type AnnotationTarget,
 	layerOf,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconCheck,
 	IconLoader2,

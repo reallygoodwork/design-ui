@@ -1,4 +1,4 @@
-import { layerCssText, tokensToCssVars } from "@design-ui/core";
+import { layerCssText, tokensToCssVars } from "@reallygoodwork/design-ui-core";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { useActiveBreakpoint } from "../hooks/useActiveBreakpoint";

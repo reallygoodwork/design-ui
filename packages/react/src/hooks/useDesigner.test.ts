@@ -5,7 +5,7 @@ import {
 	reducer,
 	type State,
 	withLayers,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { act, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";

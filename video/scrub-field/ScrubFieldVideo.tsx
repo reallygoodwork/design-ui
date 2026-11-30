@@ -1,11 +1,11 @@
-import type { Layer } from "@design-ui/react";
+import type { Layer } from "@reallygoodwork/design-ui-react";
 import {
 	ActionFontSize,
 	ActionFontWeight,
 	ActionLetterSpacing,
 	ActionLineHeight,
 	DesignerPane,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { IconTypography } from "@tabler/icons-react";
 import { LayerStage, Sandbox } from "../../src/docs/Sandbox";
 import { type Act, Stage } from "../kit";

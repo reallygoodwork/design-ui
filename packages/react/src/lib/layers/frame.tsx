@@ -1,4 +1,4 @@
-import { frameLayer } from "@design-ui/core";
+import { frameLayer } from "@reallygoodwork/design-ui-core";
 import { IconFrame } from "@tabler/icons-react";
 import { applyCssVars } from "../cssPropertyMapping";
 import type { LayerType, LayerWithStyles } from "../Types";

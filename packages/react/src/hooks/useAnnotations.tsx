@@ -2,8 +2,8 @@ import type {
 	Annotation,
 	AnnotationKind,
 	AnnotationTarget,
-} from "@design-ui/core";
-import { type Actor, newId, YOU } from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
+import { type Actor, newId, YOU } from "@reallygoodwork/design-ui-core";
 import {
 	createContext,
 	type ReactNode,

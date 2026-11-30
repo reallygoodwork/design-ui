@@ -1,4 +1,4 @@
-import { type TokenType, tokenCssValue } from "@design-ui/core";
+import { type TokenType, tokenCssValue } from "@reallygoodwork/design-ui-core";
 import { type ReactNode, useEffect, useState } from "react";
 import { useDesignerSelector } from "../../hooks/useDesignerSelector";
 import { useSelectedLayers } from "../../hooks/useSelectedLayers";

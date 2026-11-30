@@ -5,7 +5,7 @@ import {
 	isComposed,
 	resolveTokenValue,
 	type TokenType,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconMathFunction, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 import { modeAt, useTokens } from "../../hooks/useTokens";

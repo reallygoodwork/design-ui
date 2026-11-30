@@ -1,4 +1,4 @@
-import { acceptsChildren } from "@design-ui/core";
+import { acceptsChildren } from "@reallygoodwork/design-ui-core";
 import {
 	IconArrowBackUp,
 	IconArrowForwardUp,

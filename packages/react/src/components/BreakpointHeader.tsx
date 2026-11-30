@@ -1,4 +1,7 @@
-import { isPrimaryBreakpoint, sortBreakpointsByWidth } from "@design-ui/core";
+import {
+	isPrimaryBreakpoint,
+	sortBreakpointsByWidth,
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconGripVertical,
 	IconPlayerPlay,

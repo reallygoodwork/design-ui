@@ -5,11 +5,11 @@
  *
  * Speaks MCP over stdio to the agent, and relays to the open editor over a
  * WebSocket on localhost. Start it from your MCP client, e.g.
- *   claude mcp add design -- npx design-ui-mcp
+ *   claude mcp add design -- npx @reallygoodwork/design-ui-mcp
  * then open the editor. The Activity tab shows "Agent connected".
  *
  * Give it a design file to work without a browser:
- *   npx design-ui-mcp design.json
+ *   npx @reallygoodwork/design-ui-mcp design.json
  * With no editor open, it answers from the file and saves each change.
  * When an editor connects, it shows the file there, relays as above, and
  * saves what the editor sends back. Agents always edit as the editor role,
@@ -18,6 +18,8 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve as resolvePath } from "node:path";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
 	AGENT_PORT,
 	type AgentRequest,
@@ -30,9 +32,7 @@ import {
 	loadDocument,
 	type ServerEvent,
 	type TaskView,
-} from "@design-ui/core";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+} from "@reallygoodwork/design-ui-core";
 import { WebSocket, WebSocketServer } from "ws";
 import { z } from "zod";
 
@@ -47,10 +47,43 @@ const say = (...parts: unknown[]) => console.error("[design-ui-mcp]", ...parts);
 
 // The first argument that isn't a flag. (--role is accepted for clarity;
 // agents always edit as the editor role.)
-const filePath = process.argv
-	.slice(2)
-	.find((arg, i, all) => !arg.startsWith("--") && all[i - 1] !== "--role");
+const FLAGS_WITH_VALUES = new Set(["--role", "--allow-origin"]);
+const args = process.argv.slice(2);
+const filePath = args.find(
+	(arg, i) => !arg.startsWith("--") && !FLAGS_WITH_VALUES.has(args[i - 1])
+);
 const file = filePath ? resolvePath(filePath) : null;
+
+/* ── Who may connect ──────────────────────────────────────────────────── */
+
+// Browsers let any web page open a WebSocket to localhost, so the server
+// checks the Origin header. Pages served from this machine may connect; any
+// other origin must be allowed by name with --allow-origin (repeatable) or
+// DESIGN_UI_ALLOWED_ORIGINS (comma-separated). Clients that send no Origin are
+// local programs, not web pages, and already have this user's access.
+const allowedOrigins = new Set(
+	[
+		...args.flatMap((arg, i) =>
+			args[i - 1] === "--allow-origin" ? [arg] : []
+		),
+		...(process.env.DESIGN_UI_ALLOWED_ORIGINS ?? "").split(","),
+	]
+		.map((origin) => origin.trim().replace(/\/+$/, ""))
+		.filter(Boolean)
+);
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const isAllowedOrigin = (origin: string | undefined): boolean => {
+	if (origin === undefined) return true;
+	if (allowedOrigins.has(origin)) return true;
+	let url: URL;
+	try {
+		url = new URL(origin);
+	} catch {
+		return false;
+	}
+	if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+	return LOCAL_HOSTS.has(url.hostname) || url.hostname.endsWith(".localhost");
+};
 
 const readDesign = (path: string): DesignDocument => {
 	let text: string;
@@ -116,10 +149,15 @@ const waiting: ((task: TaskView) => void)[] = [];
 const onEditorEvent = (ws: WebSocket, message: EditorEvent) => {
 	// The editor's design changed: it's the latest, so keep and save it.
 	if (message.event === "document") {
-		if (file) {
-			setDesign(message.document);
-			saveDesign(message.document);
+		if (!file) return;
+		// Only a valid design is written over the file.
+		const loaded = loadDocument(message.document);
+		if (!loaded.ok) {
+			say("ignored a design from the editor that isn't valid");
+			return;
 		}
+		setDesign(loaded.document);
+		saveDesign(loaded.document);
 		return;
 	}
 	if (message.event === "active" || message.event === "task_assigned")
@@ -131,7 +169,17 @@ const onEditorEvent = (ws: WebSocket, message: EditorEvent) => {
 	}
 };
 
-const wss = new WebSocketServer({ port, host: "127.0.0.1" });
+const wss = new WebSocketServer({
+	port,
+	host: "127.0.0.1",
+	verifyClient: ({ origin }: { origin?: string }) => {
+		if (isAllowedOrigin(origin)) return true;
+		say(
+			`refused a connection from ${origin}. To allow it, start with --allow-origin ${origin}`
+		);
+		return false;
+	},
+});
 wss.on("listening", () =>
 	say(`waiting for the editor on ws://localhost:${port}`)
 );
@@ -252,7 +300,7 @@ const run = (method: string, params?: unknown) =>
 	ask(method, params).then(text, failed);
 
 const server = new McpServer(
-	{ name: "design-ui", version: "0.1.0" },
+	{ name: "design-ui", version: "0.1.1" },
 	{
 		instructions: [
 			"Design UI is a design editor. A designer leaves tasks on layers and tokens and can assign them to you.",
