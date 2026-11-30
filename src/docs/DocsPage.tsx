@@ -511,43 +511,12 @@ export const DocsPage = () => (
 					<Hero />
 					<div className="mt-20 grid gap-6">
 						<P>
-							Design UI is a design editor you put inside your own React app.
-							You set the rules for each design: the layout stays put, colors
-							come from your brand tokens, the headline stays between 32 and
-							48px. Then your team, your clients or an AI agent edit it, and any
-							change that breaks a rule is refused before it lands.
+							Design UI lets you design by telling an AI agent what you need.
+							Claude Code, or any agent that speaks MCP, works in a real design
+							editor: the same canvas, layers and controls a person uses. You
+							watch the changes land, and when you want to adjust something
+							yourself, you click in and do it. The agent carries on from there.
 						</P>
-						<P>
-							Handing off a design usually means picking between a full design
-							tool, where you check every change after the fact, and a form that
-							only edits text. Design UI gives people a real canvas and real
-							controls, with limits you write once.
-						</P>
-						<ul className="grid max-w-[66ch] gap-2 text-[17px] text-foreground/80 leading-[1.6]">
-							<li>
-								<strong className="text-foreground">
-									The rules live in the design.
-								</strong>{" "}
-								A design is one JSON file, and its rules are part of it. The
-								editor, your own code and every agent that opens the file
-								enforce the same limits.
-							</li>
-							<li>
-								<strong className="text-foreground">
-									Agents edit the file, not a screenshot.
-								</strong>{" "}
-								An agent connects over MCP, reads the same JSON the editor shows
-								and sends the same changes a person would. Each change records
-								who made it and why, and can be undone.
-							</li>
-							<li>
-								<strong className="text-foreground">
-									What they make is ready to ship.
-								</strong>{" "}
-								Render a saved design in React with <C>DesignView</C>, or export
-								it as one HTML page.
-							</li>
-						</ul>
 						<P>
 							Press play to watch an agent fill in a card. The card's layout is
 							locked and its title must stay between 16 and 32px. The agent
@@ -555,6 +524,37 @@ export const DocsPage = () => (
 							and the changes that fit the rules go through.
 						</P>
 						<ScriptedAgent />
+						<ul className="grid max-w-[66ch] gap-2 text-[17px] text-foreground/80 leading-[1.6]">
+							<li>
+								<strong className="text-foreground">
+									You describe it, the agent designs it.
+								</strong>{" "}
+								The agent reads the same JSON the editor shows and makes the
+								same changes a person would, instead of guessing from a
+								screenshot. Each change says why it was made, and any of them
+								can be undone.
+							</li>
+							<li>
+								<strong className="text-foreground">Jump in anytime.</strong>{" "}
+								You and the agent work on one design, with one history. Nudge a
+								size, swap a color, then hand it back.
+							</li>
+							<li>
+								<strong className="text-foreground">
+									Rules keep it on track.
+								</strong>{" "}
+								Lock the layout, allow only your brand colors, keep a headline
+								between 32 and 48px. The rules live in the design file, so the
+								agent, your team and your clients all work within them.
+							</li>
+							<li>
+								<strong className="text-foreground">
+									What it makes is ready to ship.
+								</strong>{" "}
+								Render a saved design in your React app with <C>DesignView</C>,
+								or export it as one HTML page.
+							</li>
+						</ul>
 						<div className="flex flex-wrap gap-2">
 							<a
 								href="/demo/"
