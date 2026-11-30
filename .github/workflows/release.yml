@@ -58,6 +58,7 @@ jobs:
           path: .packs/*.tgz
           if-no-files-found: error
           retention-days: 7
+          include-hidden-files: true # .packs starts with a dot
 
   stage:
     name: Stage on npm for approval
