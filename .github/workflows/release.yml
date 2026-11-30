@@ -89,7 +89,8 @@ jobs:
           for p in core react mcp; do
             [[ " $PACKAGES " == *" $p "* ]] || continue
             name="@reallygoodwork/design-ui-$p"
-            tarball="packs/reallygoodwork-design-ui-$p-$VERSION.tgz"
+            # The ./ matters: without it npm reads "packs/x.tgz" as a GitHub repo.
+            tarball="./packs/reallygoodwork-design-ui-$p-$VERSION.tgz"
             [[ -f "$tarball" ]] || { echo "Missing $tarball"; exit 1; }
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then
               echo "$name@$VERSION is already live on npm, skipping"
