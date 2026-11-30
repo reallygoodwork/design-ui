@@ -1,6 +1,7 @@
 import { cn } from "@reallygoodwork/design-ui-react";
 import {
 	IconBrandGithub,
+	IconBrandNpm,
 	IconFrame,
 	IconTypography,
 } from "@tabler/icons-react";
@@ -51,6 +52,10 @@ const flatten = (items: NavItem[]): NavItem[] =>
 
 export const GITHUB_URL = "https://github.com/reallygoodwork/design-ui";
 
+/** A package's page on npm, e.g. npmUrl("@reallygoodwork/design-ui-core"). */
+export const npmUrl = (name: string) => `https://www.npmjs.com/package/${name}`;
+export const NPM_URL = "https://www.npmjs.com/org/reallygoodwork";
+
 /** The page's navigation, drawn like the editor's layer tree. */
 export const Rail = ({ items }: { items: NavItem[] }) => {
 	const [activeId, setActiveId] = useState(items[0].id);
@@ -93,6 +98,12 @@ export const Rail = ({ items }: { items: NavItem[] }) => {
 					className="flex h-8 items-center justify-center gap-1.5 rounded-md text-foreground/75 hover:text-foreground"
 				>
 					<IconBrandGithub size={15} /> GitHub
+				</a>
+				<a
+					href={NPM_URL}
+					className="flex h-8 items-center justify-center gap-1.5 rounded-md text-foreground/75 hover:text-foreground"
+				>
+					<IconBrandNpm size={15} /> npm
 				</a>
 			</div>
 		</aside>

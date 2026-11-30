@@ -19,7 +19,7 @@ const headline = (small: boolean): Layer => ({
 	id: "headline",
 	type: "text",
 	name: "Headline",
-	value: "Hand off a design and decide what can change",
+	value: "Tell an agent what to design. Jump in anytime.",
 	elementType: "h1",
 	cssVars: {
 		"--font-size": small ? "38px" : "56px",
@@ -79,7 +79,7 @@ const HeroPanelFooter = () => {
 	const { canUndo } = useHistory();
 	return (
 		<div className="flex items-center justify-between gap-2 border-border border-t px-4 py-3 text-muted-foreground text-xs">
-			<span>These are the real controls.</span>
+			<span>Jump in: these are the real controls.</span>
 			<button
 				type="button"
 				disabled={!canUndo}

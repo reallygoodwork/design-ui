@@ -33,7 +33,7 @@ import spacingSource from "./examples/SpacingPopover.tsx?raw";
 import { WeightSlider } from "./examples/WeightSlider";
 import weightSource from "./examples/WeightSlider.tsx?raw";
 import { Hero } from "./Hero";
-import { GITHUB_URL, type NavItem, Rail } from "./Rail";
+import { GITHUB_URL, type NavItem, NPM_URL, npmUrl, Rail } from "./Rail";
 import {
 	ControlDemo,
 	LayerStage,
@@ -120,6 +120,16 @@ const P = ({ children }: { children: ReactNode }) => (
 
 const C = ({ children }: { children: ReactNode }) => (
 	<code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">{children}</code>
+);
+
+/** A package name as code, linking to its page on npm. */
+const NpmLink = ({ name }: { name: string }) => (
+	<a
+		href={npmUrl(name)}
+		className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+	>
+		<C>{name}</C>
+	</a>
 );
 
 const Section = ({
@@ -456,16 +466,8 @@ const agentTools: [name: string, does: string][] = [
 	["export_html", "The design as HTML and CSS"],
 ];
 
-const installCode = `git clone ${GITHUB_URL}.git
-cd design-ui
-bun install
-bun run build:packages
-bun run pack:packages   # writes .packs/*.tgz`;
-
-const installTarballs = `npm install \\
-  ./design-ui/.packs/reallygoodwork-design-ui-core-0.1.0.tgz \\
-  ./design-ui/.packs/reallygoodwork-design-ui-react-0.1.0.tgz \\
-  ./design-ui/.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz`;
+const installCode =
+	"npm install @reallygoodwork/design-ui-core @reallygoodwork/design-ui-react";
 
 const formatCode = `import { loadDocument } from "@reallygoodwork/design-ui-core";
 import schema from "@reallygoodwork/design-ui-core/schema/document.v1.json";
@@ -509,43 +511,12 @@ export const DocsPage = () => (
 					<Hero />
 					<div className="mt-20 grid gap-6">
 						<P>
-							Design UI is a design editor you put inside your own React app.
-							You set the rules for each design: the layout stays put, colors
-							come from your brand tokens, the headline stays between 32 and
-							48px. Then your team, your clients or an AI agent edit it, and any
-							change that breaks a rule is refused before it lands.
+							Design UI lets you design by telling an AI agent what you need.
+							Claude Code, or any agent that speaks MCP, works in a real design
+							editor: the same canvas, layers and controls a person uses. You
+							watch the changes land, and when you want to adjust something
+							yourself, you click in and do it. The agent carries on from there.
 						</P>
-						<P>
-							Handing off a design usually means picking between a full design
-							tool, where you check every change after the fact, and a form that
-							only edits text. Design UI gives people a real canvas and real
-							controls, with limits you write once.
-						</P>
-						<ul className="grid max-w-[66ch] gap-2 text-[17px] text-foreground/80 leading-[1.6]">
-							<li>
-								<strong className="text-foreground">
-									The rules live in the design.
-								</strong>{" "}
-								A design is one JSON file, and its rules are part of it. The
-								editor, your own code and every agent that opens the file
-								enforce the same limits.
-							</li>
-							<li>
-								<strong className="text-foreground">
-									Agents edit the file, not a screenshot.
-								</strong>{" "}
-								An agent connects over MCP, reads the same JSON the editor shows
-								and sends the same changes a person would. Each change records
-								who made it and why, and can be undone.
-							</li>
-							<li>
-								<strong className="text-foreground">
-									What they make is ready to ship.
-								</strong>{" "}
-								Render a saved design in React with <C>DesignView</C>, or export
-								it as one HTML page.
-							</li>
-						</ul>
 						<P>
 							Press play to watch an agent fill in a card. The card's layout is
 							locked and its title must stay between 16 and 32px. The agent
@@ -553,6 +524,37 @@ export const DocsPage = () => (
 							and the changes that fit the rules go through.
 						</P>
 						<ScriptedAgent />
+						<ul className="grid max-w-[66ch] gap-2 text-[17px] text-foreground/80 leading-[1.6]">
+							<li>
+								<strong className="text-foreground">
+									You describe it, the agent designs it.
+								</strong>{" "}
+								The agent reads the same JSON the editor shows and makes the
+								same changes a person would, instead of guessing from a
+								screenshot. Each change says why it was made, and any of them
+								can be undone.
+							</li>
+							<li>
+								<strong className="text-foreground">Jump in anytime.</strong>{" "}
+								You and the agent work on one design, with one history. Nudge a
+								size, swap a color, then hand it back.
+							</li>
+							<li>
+								<strong className="text-foreground">
+									Rules keep it on track.
+								</strong>{" "}
+								Lock the layout, allow only your brand colors, keep a headline
+								between 32 and 48px. The rules live in the design file, so the
+								agent, your team and your clients all work within them.
+							</li>
+							<li>
+								<strong className="text-foreground">
+									What it makes is ready to ship.
+								</strong>{" "}
+								Render a saved design in your React app with <C>DesignView</C>,
+								or export it as one HTML page.
+							</li>
+						</ul>
 						<div className="flex flex-wrap gap-2">
 							<a
 								href="/demo/"
@@ -581,12 +583,16 @@ export const DocsPage = () => (
 
 				<Section id="install" title="Install">
 					<P>
-						The packages aren't on npm yet. Build and pack them from the
-						repository:
+						Install the format,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-core" />, and the editor,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-react" />, from npm:
 					</P>
 					<Code code={installCode} title="Terminal" />
-					<P>Then install the three tarballs in your app:</P>
-					<Code code={installTarballs} title="Terminal" />
+					<P>
+						To let an AI agent edit designs, add the MCP server,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-mcp" /> (see{" "}
+						<a href="#agents">Agents</a>).
+					</P>
 					<P>
 						You need React 18 or 19. Import the editor's stylesheet once; your
 						app doesn't need Tailwind, and the stylesheet doesn't touch the rest
@@ -1069,7 +1075,7 @@ export const DocsPage = () => (
 							{PACKAGES.map(([name, what]) => (
 								<div key={name}>
 									<dt>
-										<C>{name}</C>
+										<NpmLink name={name} />
 									</dt>
 									<dd className="mt-1 max-w-[66ch] text-muted-foreground text-sm">
 										{what}
@@ -1118,9 +1124,14 @@ export const DocsPage = () => (
 
 				<footer className="flex flex-wrap justify-between gap-2 border-border border-t py-8 text-muted-foreground text-sm">
 					<span>MIT License. Built by Really Good Work.</span>
-					<a href={GITHUB_URL} className="underline underline-offset-2">
-						GitHub
-					</a>
+					<span className="flex gap-4">
+						<a href={GITHUB_URL} className="underline underline-offset-2">
+							GitHub
+						</a>
+						<a href={NPM_URL} className="underline underline-offset-2">
+							npm
+						</a>
+					</span>
 				</footer>
 			</main>
 		</div>
