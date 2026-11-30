@@ -26,7 +26,7 @@
 	},
 	"scripts": {
 		"build": "bun build src/server.ts --target=node --packages=external --banner='#!/usr/bin/env node' --outfile=dist/cli.js",
-		"prepublishOnly": "echo \"Publish from the repo root with: bun run publish:packages\" && exit 1"
+		"prepublishOnly": "echo \"Packages publish from GitHub Actions when a version bump is merged. See Publishing in the README.\" && exit 1"
 	},
 	"dependencies": {
 		"@reallygoodwork/design-ui-core": "0.1.1",

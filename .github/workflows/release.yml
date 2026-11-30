@@ -1,0 +1,104 @@
+# Publishes @reallygoodwork/design-ui-core, -react and -mcp to npm.
+#
+# Every PR to main runs the release checks and its run summary says what
+# merging would publish. When a PR that bumps the version (in all three
+# package.json files) is merged, this publishes that version with npm trusted
+# publishing: no npm token is stored anywhere, and each release gets a
+# provenance record linking it to this workflow run and commit.
+#
+# The checks run in a job that can't publish. Only the publish job can get an
+# npm identity, and it runs none of the repo's code or dependencies: it
+# publishes the exact tarballs the checks passed.
+
+name: Release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Release checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+      version: ${{ steps.check.outputs.version }}
+      packages: ${{ steps.check.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.2.5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - id: check
+        name: Check, build and pack
+        run: bash scripts/publish-packages.sh --dry-run
+      - if: github.event_name == 'push' && steps.check.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: .packs/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to npm
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    # Add required reviewers to this environment in the repo settings to
+    # approve each release by hand. npm's trusted publisher is tied to it.
+    environment: npm
+    permissions:
+      contents: write # the release tag and GitHub release
+      id-token: write # npm trusted publishing and provenance
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      PACKAGES: ${{ needs.check.outputs.packages }}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Use an npm that supports trusted publishing
+        run: npm install --global npm@11.6.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packs
+      - name: Publish
+        run: |
+          set -euo pipefail
+          # core first: react and mcp depend on it.
+          for p in core react mcp; do
+            [[ " $PACKAGES " == *" $p "* ]] || continue
+            name="@reallygoodwork/design-ui-$p"
+            tarball="packs/reallygoodwork-design-ui-$p-$VERSION.tgz"
+            [[ -f "$tarball" ]] || { echo "Missing $tarball"; exit 1; }
+            if npm view "$name@$VERSION" version >/dev/null 2>&1; then
+              echo "$name@$VERSION is already on npm, skipping"
+              continue
+            fi
+            npm publish "$tarball" --access public --provenance
+          done
+      - name: Tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes

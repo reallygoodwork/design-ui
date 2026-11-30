@@ -153,7 +153,13 @@ Inside the repo, imports resolve to each package's source through the `@design-u
 
 ### Publishing
 
-Run `bun run publish:packages` from the repo root, on an up-to-date `main` with a clean tree. It checks the npm login, that all three versions match and aren't already published, runs lint, tests and the smoke test, checks each tarball holds only build output, then asks you to type the version before it publishes those exact tarballs. `bun run publish:packages --dry-run` runs every check and publishes nothing. Running `npm publish` inside a package folder is blocked on purpose.
+Releases publish from GitHub Actions when a PR is merged ([`release.yml`](.github/workflows/release.yml)):
+
+1. In a PR, bump `version` in all three `packages/*/package.json` files, and the `@reallygoodwork/design-ui-core` dependency in `react` and `mcp` to match.
+2. The **Release checks** job runs on the PR: lint, tests, the smoke test, and a check that each tarball holds only build output. Its run summary lists what merging will publish.
+3. Merge it. The checks run again on `main`, then a separate **Publish to npm** job publishes those exact tarballs with npm trusted publishing (no npm token anywhere) and provenance, and creates the `vX.Y.Z` GitHub release.
+
+A merge that doesn't change the version publishes nothing. `bun run publish:packages --dry-run` runs the same checks locally. `bun run publish:packages` on an up-to-date `main` is a manual fallback, and `npm publish` inside a package folder is blocked.
 
 The MCP server only accepts editor connections from pages served on this machine (`localhost`, `127.0.0.1`, `*.localhost`). To let an editor on another origin connect, start it with `--allow-origin https://your.app` or set `DESIGN_UI_ALLOWED_ORIGINS`.
 
