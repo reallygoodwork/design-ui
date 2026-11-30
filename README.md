@@ -1,5 +1,7 @@
 # Design UI
 
+[![core on npm](https://img.shields.io/npm/v/@reallygoodwork/design-ui-core?label=design-ui-core)](https://www.npmjs.com/package/@reallygoodwork/design-ui-core) [![react on npm](https://img.shields.io/npm/v/@reallygoodwork/design-ui-react?label=design-ui-react)](https://www.npmjs.com/package/@reallygoodwork/design-ui-react) [![mcp on npm](https://img.shields.io/npm/v/@reallygoodwork/design-ui-mcp?label=design-ui-mcp)](https://www.npmjs.com/package/@reallygoodwork/design-ui-mcp)
+
 A design format and an editor for it. A builder decides what may change: which layers are fixed, which styles can move, which values are allowed. Then people and AI agents edit within those rules, and the design ships as React or plain HTML.
 
 - **One format.** A design is a JSON document with a [schema](packages/core/schema/document.v1.json): layers, breakpoints, tokens, rules, comments and a log of every change.
@@ -14,6 +16,8 @@ The docs explain each part with live examples: run `bun run dev` and open `http:
 ```bash
 npm install @reallygoodwork/design-ui-core @reallygoodwork/design-ui-react
 ```
+
+Both are on npm: [`@reallygoodwork/design-ui-core`](https://www.npmjs.com/package/@reallygoodwork/design-ui-core) and [`@reallygoodwork/design-ui-react`](https://www.npmjs.com/package/@reallygoodwork/design-ui-react). To let an AI agent edit designs, add the MCP server, [`@reallygoodwork/design-ui-mcp`](https://www.npmjs.com/package/@reallygoodwork/design-ui-mcp) (see [Working with an agent](#working-with-an-agent)).
 
 Import the stylesheet once (see [Styling the editor in your app](#styling-the-editor-in-your-app)), then add an editor with rules:
 
@@ -145,9 +149,9 @@ For dark mode, put the `dark` class on the editor's root or any element above it
 
 | Package | What it is |
 | --- | --- |
-| `@reallygoodwork/design-ui-core` (`packages/core`) | The design format: types, actions, rules, validation, tokens, and HTML/CSS export. No UI. |
-| `@reallygoodwork/design-ui-react` (`packages/react`) | The editor's React components and hooks, `DesignView`, and `styles.css`. React 18 or 19. |
-| `@reallygoodwork/design-ui-mcp` (`packages/mcp`) | The MCP server, as the `design-ui-mcp` command. Node 20 or later. |
+| [`@reallygoodwork/design-ui-core`](https://www.npmjs.com/package/@reallygoodwork/design-ui-core) (`packages/core`) | The design format: types, actions, rules, validation, tokens, and HTML/CSS export. No UI. |
+| [`@reallygoodwork/design-ui-react`](https://www.npmjs.com/package/@reallygoodwork/design-ui-react) (`packages/react`) | The editor's React components and hooks, `DesignView`, and `styles.css`. React 18 or 19. |
+| [`@reallygoodwork/design-ui-mcp`](https://www.npmjs.com/package/@reallygoodwork/design-ui-mcp) (`packages/mcp`) | The MCP server, as the `design-ui-mcp` command. Node 20 or later. |
 
 Inside the repo, imports resolve to each package's source through the `@design-ui/source` export condition. `bun run smoke` checks the packages the way an app would see them: from their tarballs, through their entry points only.
 

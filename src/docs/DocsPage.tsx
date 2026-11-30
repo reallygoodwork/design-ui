@@ -33,7 +33,7 @@ import spacingSource from "./examples/SpacingPopover.tsx?raw";
 import { WeightSlider } from "./examples/WeightSlider";
 import weightSource from "./examples/WeightSlider.tsx?raw";
 import { Hero } from "./Hero";
-import { GITHUB_URL, type NavItem, Rail } from "./Rail";
+import { GITHUB_URL, type NavItem, NPM_URL, npmUrl, Rail } from "./Rail";
 import {
 	ControlDemo,
 	LayerStage,
@@ -120,6 +120,16 @@ const P = ({ children }: { children: ReactNode }) => (
 
 const C = ({ children }: { children: ReactNode }) => (
 	<code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">{children}</code>
+);
+
+/** A package name as code, linking to its page on npm. */
+const NpmLink = ({ name }: { name: string }) => (
+	<a
+		href={npmUrl(name)}
+		className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+	>
+		<C>{name}</C>
+	</a>
 );
 
 const Section = ({
@@ -456,16 +466,8 @@ const agentTools: [name: string, does: string][] = [
 	["export_html", "The design as HTML and CSS"],
 ];
 
-const installCode = `git clone ${GITHUB_URL}.git
-cd design-ui
-bun install
-bun run build:packages
-bun run pack:packages   # writes .packs/*.tgz`;
-
-const installTarballs = `npm install \\
-  ./design-ui/.packs/reallygoodwork-design-ui-core-0.1.0.tgz \\
-  ./design-ui/.packs/reallygoodwork-design-ui-react-0.1.0.tgz \\
-  ./design-ui/.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz`;
+const installCode =
+	"npm install @reallygoodwork/design-ui-core @reallygoodwork/design-ui-react";
 
 const formatCode = `import { loadDocument } from "@reallygoodwork/design-ui-core";
 import schema from "@reallygoodwork/design-ui-core/schema/document.v1.json";
@@ -581,12 +583,16 @@ export const DocsPage = () => (
 
 				<Section id="install" title="Install">
 					<P>
-						The packages aren't on npm yet. Build and pack them from the
-						repository:
+						Install the format,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-core" />, and the editor,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-react" />, from npm:
 					</P>
 					<Code code={installCode} title="Terminal" />
-					<P>Then install the three tarballs in your app:</P>
-					<Code code={installTarballs} title="Terminal" />
+					<P>
+						To let an AI agent edit designs, add the MCP server,{" "}
+						<NpmLink name="@reallygoodwork/design-ui-mcp" /> (see{" "}
+						<a href="#agents">Agents</a>).
+					</P>
 					<P>
 						You need React 18 or 19. Import the editor's stylesheet once; your
 						app doesn't need Tailwind, and the stylesheet doesn't touch the rest
@@ -1069,7 +1075,7 @@ export const DocsPage = () => (
 							{PACKAGES.map(([name, what]) => (
 								<div key={name}>
 									<dt>
-										<C>{name}</C>
+										<NpmLink name={name} />
 									</dt>
 									<dd className="mt-1 max-w-[66ch] text-muted-foreground text-sm">
 										{what}
@@ -1118,9 +1124,14 @@ export const DocsPage = () => (
 
 				<footer className="flex flex-wrap justify-between gap-2 border-border border-t py-8 text-muted-foreground text-sm">
 					<span>MIT License. Built by Really Good Work.</span>
-					<a href={GITHUB_URL} className="underline underline-offset-2">
-						GitHub
-					</a>
+					<span className="flex gap-4">
+						<a href={GITHUB_URL} className="underline underline-offset-2">
+							GitHub
+						</a>
+						<a href={NPM_URL} className="underline underline-offset-2">
+							npm
+						</a>
+					</span>
 				</footer>
 			</main>
 		</div>
