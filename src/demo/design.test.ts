@@ -1,5 +1,5 @@
-import { loadDocument } from "@design-ui/core";
-import schema from "@design-ui/core/schema/document.v1.json";
+import { loadDocument } from "@reallygoodwork/design-ui-core";
+import schema from "@reallygoodwork/design-ui-core/schema/document.v1.json";
 import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import { demoAnnotations } from "./annotations";

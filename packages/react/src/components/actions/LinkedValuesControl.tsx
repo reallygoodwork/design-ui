@@ -1,4 +1,4 @@
-import type { TokenType } from "@design-ui/core";
+import type { TokenType } from "@reallygoodwork/design-ui-core";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useBreakpointCssGroup } from "../../hooks/useBreakpointCss";

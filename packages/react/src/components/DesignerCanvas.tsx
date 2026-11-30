@@ -3,7 +3,7 @@ import {
 	buildLayerIndex,
 	calculateBoundingBox,
 	getLayer,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	type ReactNode,
 	useCallback,

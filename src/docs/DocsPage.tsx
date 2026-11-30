@@ -1,4 +1,4 @@
-import type { Breakpoint, Layer } from "@design-ui/react";
+import type { Breakpoint, Layer } from "@reallygoodwork/design-ui-react";
 import {
 	ActionBackgroundColor,
 	ActionDisplay,
@@ -10,7 +10,7 @@ import {
 	PaneLayerTree,
 	useDesignerAction,
 	useDesignerSelector,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import type { ReactNode } from "react";
 import backgroundSource from "../../packages/react/src/components/actions/ActionBackgroundColor.tsx?raw";
 import displaySelectSource from "../../packages/react/src/components/actions/ActionDisplay.tsx?raw";
@@ -463,12 +463,12 @@ bun run build:packages
 bun run pack:packages   # writes .packs/*.tgz`;
 
 const installTarballs = `npm install \\
-  ./design-ui/.packs/design-ui-core-0.1.0.tgz \\
-  ./design-ui/.packs/design-ui-react-0.1.0.tgz \\
-  ./design-ui/.packs/design-ui-mcp-0.1.0.tgz`;
+  ./design-ui/.packs/reallygoodwork-design-ui-core-0.1.0.tgz \\
+  ./design-ui/.packs/reallygoodwork-design-ui-react-0.1.0.tgz \\
+  ./design-ui/.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz`;
 
-const formatCode = `import { loadDocument } from "@design-ui/core";
-import schema from "@design-ui/core/schema/document.v1.json";
+const formatCode = `import { loadDocument } from "@reallygoodwork/design-ui-core";
+import schema from "@reallygoodwork/design-ui-core/schema/document.v1.json";
 
 const result = loadDocument(JSON.parse(text));
 if (result.ok) use(result.document);
@@ -478,15 +478,15 @@ const liveAgentCode = `<Designer agentUrl="ws://localhost:8790" /* …your desig
 
 const PACKAGES: [name: string, what: string][] = [
 	[
-		"@design-ui/core",
+		"@reallygoodwork/design-ui-core",
 		"The format: types, loadDocument, the JSON Schema, actions and the store, rules (checkAction, allowed, checkDocument), tokens, exportHtml and exportPage, and createHeadlessEditor. No UI; runs in browsers and Node.",
 	],
 	[
-		"@design-ui/react",
+		"@reallygoodwork/design-ui-react",
 		"Designer and every piece inside it, the 30 controls and their building blocks, hooks like useDesignerApi and useAllowed, DesignView, and styles.css. React 18 or 19.",
 	],
 	[
-		"@design-ui/mcp",
+		"@reallygoodwork/design-ui-mcp",
 		"The design-ui-mcp command: an MCP server for an open editor or a design file. Node 20 or later.",
 	],
 ];
@@ -593,7 +593,7 @@ export const DocsPage = () => (
 						of your page.
 					</P>
 					<Code
-						code={'import "@design-ui/react/styles.css";'}
+						code={'import "@reallygoodwork/design-ui-react/styles.css";'}
 						title="main.tsx"
 					/>
 					<P>
@@ -631,9 +631,9 @@ export const DocsPage = () => (
 						>
 							its JSON Schema
 						</a>{" "}
-						ships with <C>@design-ui/core</C>, so any language can check a file.
-						In JavaScript, <C>loadDocument</C> checks it, upgrades older
-						versions and says exactly what's wrong.
+						ships with <C>@reallygoodwork/design-ui-core</C>, so any language
+						can check a file. In JavaScript, <C>loadDocument</C> checks it,
+						upgrades older versions and says exactly what's wrong.
 					</P>
 					<Code code={formatCode} />
 					<P>
@@ -731,7 +731,7 @@ export const DocsPage = () => (
 						</P>
 						<Code code={liveAgentCode} title="App.tsx" />
 						<Code
-							code="claude mcp add design -- npx design-ui-mcp"
+							code="claude mcp add design -- npx @reallygoodwork/design-ui-mcp"
 							title="Terminal"
 						/>
 						<P>
@@ -749,13 +749,13 @@ export const DocsPage = () => (
 							that file, and changes made in the editor are saved back.
 						</P>
 						<Code
-							code="claude mcp add design -- npx design-ui-mcp ./design.json"
+							code="claude mcp add design -- npx @reallygoodwork/design-ui-mcp ./design.json"
 							title="Terminal"
 						/>
 						<P>
 							To do the same in your own code, <C>createHeadlessEditor</C> in{" "}
-							<C>@design-ui/core</C> answers the same requests over a document
-							in memory.
+							<C>@reallygoodwork/design-ui-core</C> answers the same requests
+							over a document in memory.
 						</P>
 					</Sub>
 

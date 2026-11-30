@@ -1,4 +1,4 @@
-import { imageLayer } from "@design-ui/core";
+import { imageLayer } from "@reallygoodwork/design-ui-core";
 import { IconPhoto } from "@tabler/icons-react";
 import { applyCssVars } from "../cssPropertyMapping";
 import type { LayerType, LayerWithStyles } from "../Types";

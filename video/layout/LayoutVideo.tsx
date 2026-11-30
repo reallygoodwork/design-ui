@@ -1,5 +1,9 @@
-import type { Layer } from "@design-ui/react";
-import { ActionLayout, DesignerPane, useLayers } from "@design-ui/react";
+import type { Layer } from "@reallygoodwork/design-ui-react";
+import {
+	ActionLayout,
+	DesignerPane,
+	useLayers,
+} from "@reallygoodwork/design-ui-react";
 import { IconLayoutGrid } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { LayerStage, Sandbox } from "../../src/docs/Sandbox";

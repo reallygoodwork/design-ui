@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@design-ui/react";
+import { ThemeProvider } from "@reallygoodwork/design-ui-react";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "../index.css";

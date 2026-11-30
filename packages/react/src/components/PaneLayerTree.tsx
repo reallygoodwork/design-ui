@@ -7,7 +7,7 @@ import {
 	isDescendant,
 	isPrimaryBreakpoint,
 	sortBreakpointsByWidth,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconChevronRight,
 	IconDeviceDesktop,

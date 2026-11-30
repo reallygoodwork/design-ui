@@ -1,4 +1,4 @@
-import { type Annotation, layerOf } from "@design-ui/core";
+import { type Annotation, layerOf } from "@reallygoodwork/design-ui-core";
 import { useEffect, useRef, useState } from "react";
 import { useAnnotations } from "../../hooks/useAnnotations";
 import { useDesignerSelector } from "../../hooks/useDesignerSelector";

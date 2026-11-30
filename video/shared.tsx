@@ -1,5 +1,5 @@
-import type { Action } from "@design-ui/react";
-import { useDesignerAction } from "@design-ui/react";
+import type { Action } from "@reallygoodwork/design-ui-react";
+import { useDesignerAction } from "@reallygoodwork/design-ui-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import type { Act } from "./kit";
 

@@ -4,7 +4,7 @@ import {
 	type Token,
 	type TokenTier,
 	type TokenType,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconSearch } from "@tabler/icons-react";
 import { useState } from "react";
 import { modeAt, useTokens } from "../../hooks/useTokens";

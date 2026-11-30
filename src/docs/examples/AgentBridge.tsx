@@ -1,5 +1,5 @@
-import type { Action } from "@design-ui/react";
-import { useDesignerAction, useLayers } from "@design-ui/react";
+import type { Action } from "@reallygoodwork/design-ui-react";
+import { useDesignerAction, useLayers } from "@reallygoodwork/design-ui-react";
 import { useEffect, useRef } from "react";
 
 // Render this anywhere inside <Designer>.

@@ -1,4 +1,4 @@
-import { denormalize } from "@design-ui/core";
+import { denormalize } from "@reallygoodwork/design-ui-core";
 import { useDesignerSelector } from "./useDesignerSelector";
 
 /**

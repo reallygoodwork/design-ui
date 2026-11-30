@@ -1,4 +1,8 @@
-import { initialState, reducer, withLayers } from "@design-ui/core";
+import {
+	initialState,
+	reducer,
+	withLayers,
+} from "@reallygoodwork/design-ui-core";
 import { describe, expect, it } from "vitest";
 import { useDesignerContext } from "../hooks/useDesignerContext";
 import { useLayers } from "../hooks/useLayers";

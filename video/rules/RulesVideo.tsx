@@ -4,7 +4,7 @@ import {
 	normalize,
 	type RulesContext,
 	updateLayerRule,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconCheck, IconEye, IconLock } from "@tabler/icons-react";
 import { type Act, Camera, type Rect, Segmented, Stage, Window } from "../kit";
 import { countLoop } from "../shared";

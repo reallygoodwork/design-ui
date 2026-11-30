@@ -1,4 +1,4 @@
-import { cn } from "@design-ui/react";
+import { cn } from "@reallygoodwork/design-ui-react";
 import { useState } from "react";
 import { Code, displaySource } from "./Code";
 import minimalEditor from "./examples/MinimalEditor.tsx?raw";

@@ -22,15 +22,15 @@ bun run pack:packages
 ```
 
 ```bash
-npm install ./design-ui/.packs/design-ui-core-0.1.0.tgz ./design-ui/.packs/design-ui-react-0.1.0.tgz ./design-ui/.packs/design-ui-mcp-0.1.0.tgz
+npm install ./design-ui/.packs/reallygoodwork-design-ui-core-0.1.0.tgz ./design-ui/.packs/reallygoodwork-design-ui-react-0.1.0.tgz ./design-ui/.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz
 ```
 
 Import the stylesheet once (see [Styling the editor in your app](#styling-the-editor-in-your-app)), then add an editor with rules:
 
 ```tsx
-import type { Rule } from "@design-ui/core";
-import * as UI from "@design-ui/react";
-import "@design-ui/react/styles.css";
+import type { Rule } from "@reallygoodwork/design-ui-core";
+import * as UI from "@reallygoodwork/design-ui-react";
+import "@reallygoodwork/design-ui-react/styles.css";
 
 const rules: Rule[] = [
   { id: "title", target: { layerIds: ["title"] }, editableProperties: ["--color"] },
@@ -78,7 +78,7 @@ The docs open at `http://localhost:5173` and the demo editor at `http://localhos
 | `bun run preview` | Serve the production build |
 | `bun run agent` | Start the MCP server for an agent |
 | `bun run build:css` | Build the editor's stylesheet into `packages/react/styles.css`, for apps without Tailwind |
-| `bun run build:packages` | Build `@design-ui/core`, `@design-ui/react` and `@design-ui/mcp` |
+| `bun run build:packages` | Build `@reallygoodwork/design-ui-core`, `@reallygoodwork/design-ui-react` and `@reallygoodwork/design-ui-mcp` |
 | `bun run smoke` | Build and pack the packages, install the tarballs in `apps/smoke`, and build it |
 | `bun run example:plain-host` | Run a plain React app that hosts the editor with only that stylesheet |
 
@@ -87,7 +87,7 @@ The docs open at `http://localhost:5173` and the demo editor at `http://localhos
 An agent can read the design and its rules, pick up tasks you assign it, change the design, and resolve the task, always within the rules. It connects through `design-ui-mcp`, an MCP server that works in two ways:
 
 - **In an open editor.** Give `Designer` an `agentUrl` (the default port is `ws://localhost:8790`). The server relays the agent's requests to the editor, and changes appear live.
-- **On a design file.** Pass a file, as in `npx design-ui-mcp ./design.json`. With no editor open, the server works on the file and saves each change. When an editor connects, it shows that file, and its changes are saved back.
+- **On a design file.** Pass a file, as in `npx @reallygoodwork/design-ui-mcp ./design.json`. With no editor open, the server works on the file and saves each change. When an editor connects, it shows that file, and its changes are saved back.
 
 To try it with the demo:
 
@@ -95,7 +95,7 @@ To try it with the demo:
    ```bash
    claude mcp add design -- bun run agent
    ```
-   Any MCP client works; the command is `bun run agent`, run from this folder. In your own app, it's `npx design-ui-mcp`.
+   Any MCP client works; the command is `bun run agent`, run from this folder. In your own app, it's `npx @reallygoodwork/design-ui-mcp`.
 2. Run the editor (`bun run dev`) and open `/demo/`. The **Activity** tab says *Agent connected*.
 3. Leave a task: press **C** and click a layer, or write in Activity, and choose **Task**. Keep *For the agent* ticked, or press **Assign to agent** on an existing task.
 4. Ask the agent to work through its tasks, for example: *"Work through the open design tasks."*
@@ -112,7 +112,7 @@ The agent's tools: `get_design`, `get_rules`, `allowed_changes`, `list_tasks`, `
 You don't need Tailwind. Import the built stylesheet once:
 
 ```ts
-import "@design-ui/react/styles.css";
+import "@reallygoodwork/design-ui-react/styles.css";
 ```
 
 In this repo, `bun run build:css` builds it.
@@ -155,11 +155,17 @@ For dark mode, put the `dark` class on the editor's root or any element above it
 
 | Package | What it is |
 | --- | --- |
-| `@design-ui/core` (`packages/core`) | The design format: types, actions, rules, validation, tokens, and HTML/CSS export. No UI. |
-| `@design-ui/react` (`packages/react`) | The editor's React components and hooks, `DesignView`, and `styles.css`. React 18 or 19. |
-| `@design-ui/mcp` (`packages/mcp`) | The MCP server, as the `design-ui-mcp` command. Node 20 or later. |
+| `@reallygoodwork/design-ui-core` (`packages/core`) | The design format: types, actions, rules, validation, tokens, and HTML/CSS export. No UI. |
+| `@reallygoodwork/design-ui-react` (`packages/react`) | The editor's React components and hooks, `DesignView`, and `styles.css`. React 18 or 19. |
+| `@reallygoodwork/design-ui-mcp` (`packages/mcp`) | The MCP server, as the `design-ui-mcp` command. Node 20 or later. |
 
-The names are placeholders, and nothing is published yet. Inside the repo, imports resolve to each package's source through the `@design-ui/source` export condition. `bun run smoke` checks the packages the way an app would see them: from their tarballs, through their entry points only.
+Inside the repo, imports resolve to each package's source through the `@design-ui/source` export condition. `bun run smoke` checks the packages the way an app would see them: from their tarballs, through their entry points only.
+
+### Publishing
+
+Run `bun run publish:packages` from the repo root, on an up-to-date `main` with a clean tree. It checks the npm login, that all three versions match and aren't already published, runs lint, tests and the smoke test, checks each tarball holds only build output, then asks you to type the version before it publishes those exact tarballs. `bun run publish:packages --dry-run` runs every check and publishes nothing. Running `npm publish` inside a package folder is blocked on purpose.
+
+The MCP server only accepts editor connections from pages served on this machine (`localhost`, `127.0.0.1`, `*.localhost`). To let an editor on another origin connect, start it with `--allow-origin https://your.app` or set `DESIGN_UI_ALLOWED_ORIGINS`.
 
 ## Tech stack
 

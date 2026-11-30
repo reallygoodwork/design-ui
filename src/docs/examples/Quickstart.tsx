@@ -1,5 +1,5 @@
-import type { Rule } from "@design-ui/core";
-import * as UI from "@design-ui/react";
+import type { Rule } from "@reallygoodwork/design-ui-core";
+import * as UI from "@reallygoodwork/design-ui-react";
 
 const page = { id: "mobile", name: "Mobile", width: 375, height: 667 };
 const title = { id: "title", type: "text", name: "Title", value: "Hello" };

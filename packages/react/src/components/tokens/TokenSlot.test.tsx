@@ -1,4 +1,4 @@
-import type { Token } from "@design-ui/core";
+import type { Token } from "@reallygoodwork/design-ui-core";
 import {
 	act,
 	cleanup,

@@ -1,12 +1,13 @@
 import { Dialog } from "@base-ui/react/dialog";
-import { AGENT_PORT } from "@design-ui/core";
+import { AGENT_PORT } from "@reallygoodwork/design-ui-core";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useState } from "react";
 import { useAgentLink } from "../../hooks/useAgentLink";
 import { cn } from "../../lib/cn";
 
-const ADD_COMMAND = "claude mcp add design -- npx design-ui-mcp";
-const SERVER_COMMAND = "npx design-ui-mcp";
+const ADD_COMMAND =
+	"claude mcp add design -- npx @reallygoodwork/design-ui-mcp";
+const SERVER_COMMAND = "npx @reallygoodwork/design-ui-mcp";
 const FIRST_PROMPT = "Work through the open design tasks.";
 
 const CopyField = ({ value, label }: { value: string; label: string }) => {

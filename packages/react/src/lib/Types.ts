@@ -1,4 +1,8 @@
-import type { CSSVars, Layer, LayerDefinition } from "@design-ui/core";
+import type {
+	CSSVars,
+	Layer,
+	LayerDefinition,
+} from "@reallygoodwork/design-ui-core";
 import type { CSSProperties, ReactNode } from "react";
 
 export type {
@@ -9,7 +13,7 @@ export type {
 	LayerDefinition,
 	LayerNode,
 	LayerPreset,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 
 export type LayerWithStyles = Layer & {
 	style: CSSProperties;

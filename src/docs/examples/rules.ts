@@ -1,4 +1,4 @@
-import type { Rule } from "@design-ui/core";
+import type { Rule } from "@reallygoodwork/design-ui-core";
 
 // Pass these to <Designer rules={rules}>. Builders aren't limited by them;
 // editors and every agent are. A design with no rules allows everything.

@@ -7,7 +7,7 @@ import {
 	type TokenIssue,
 	type TokenTier,
 	tokenCssName,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconTrash, IconX } from "@tabler/icons-react";
 import { useState } from "react";
 import { useDesignerAction } from "../../hooks/useDesignerAction";

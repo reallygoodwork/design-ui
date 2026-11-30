@@ -4,7 +4,7 @@ import {
 	type Rule,
 	rulesFor,
 	updateLayerRule,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { type ReactNode, useId } from "react";
 import { useCanSetRules } from "../hooks/useAllowed";
 import { useDesignerAction } from "../hooks/useDesignerAction";

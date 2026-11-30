@@ -1,4 +1,4 @@
-import { inputLayer } from "@design-ui/core";
+import { inputLayer } from "@reallygoodwork/design-ui-core";
 import { IconForms } from "@tabler/icons-react";
 import { applyCssVars } from "../cssPropertyMapping";
 import type { LayerType, LayerWithStyles } from "../Types";

@@ -1,4 +1,4 @@
-import type { Token, TokenDimensions } from "@design-ui/core";
+import type { Token, TokenDimensions } from "@reallygoodwork/design-ui-core";
 import {
 	type ActionMeta,
 	type ChangeEntry,
@@ -8,7 +8,7 @@ import {
 	mergeEntry,
 	newId,
 	YOU,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	createContext,
 	type ReactNode,

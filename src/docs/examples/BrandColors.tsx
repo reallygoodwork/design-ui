@@ -1,4 +1,7 @@
-import { DesignAction, useBreakpointCss } from "@design-ui/react";
+import {
+	DesignAction,
+	useBreakpointCss,
+} from "@reallygoodwork/design-ui-react";
 
 const brand = ["#155dfc", "#0f9d76", "#f5a524", "#18181b"];
 

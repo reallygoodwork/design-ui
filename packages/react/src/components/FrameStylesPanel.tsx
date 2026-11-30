@@ -1,4 +1,4 @@
-import type { TokenType } from "@design-ui/core";
+import type { TokenType } from "@reallygoodwork/design-ui-core";
 import { useFrameStyle } from "../hooks/useFrameStyles";
 import { ActionPopover } from "./actions/ActionPopover";
 import { ColorPicker } from "./common/ColorPicker";

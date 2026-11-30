@@ -6,20 +6,20 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import type {
 	Action,
 	Annotation,
 	ChangeEntry,
 	Layer,
 	Token,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	type AgentEditor,
 	type AgentRequest,
 	handleAgentRequest,
-} from "@design-ui/core";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+} from "@reallygoodwork/design-ui-core";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { WebSocket } from "ws";
 
@@ -243,6 +243,7 @@ beforeAll(async () => {
 				...process.env,
 				DESIGN_UI_AGENT_PORT: String(PORT),
 				DESIGN_UI_AGENT_TIMEOUT_MS: String(TIMEOUT_MS),
+				DESIGN_UI_ALLOWED_ORIGINS: "https://design.example.com",
 			} as Record<string, string>,
 			stderr: "ignore",
 		})
@@ -460,5 +461,38 @@ describe.skipIf(!hasBun)("the MCP server", () => {
 		await new Promise((r) => setTimeout(r, 100));
 		await call("list_tasks");
 		expect(a.requests).toEqual(["list_tasks", "list_tasks"]);
+	});
+});
+
+/* ── Who may connect ──────────────────────────────────────────────────── */
+
+/** Opens a WebSocket as a browser page from `origin` would; true if accepted. */
+const connectsFrom = (origin?: string) =>
+	new Promise<boolean>((resolve) => {
+		const ws = new WebSocket(
+			`ws://127.0.0.1:${PORT}`,
+			origin ? { origin } : {}
+		);
+		ws.on("open", () => {
+			ws.close();
+			resolve(true);
+		});
+		ws.on("error", () => resolve(false));
+	});
+
+describe.skipIf(!hasBun)("connections to the MCP server", () => {
+	it("accepts pages served from this machine, and local programs", async () => {
+		expect(await connectsFrom("http://localhost:5173")).toBe(true);
+		expect(await connectsFrom("http://127.0.0.1:3000")).toBe(true);
+		expect(await connectsFrom("http://[::1]:8080")).toBe(true);
+		expect(await connectsFrom("https://app.localhost")).toBe(true);
+		expect(await connectsFrom()).toBe(true);
+	});
+
+	it("refuses other websites unless they are allowed by name", async () => {
+		expect(await connectsFrom("https://evil.example")).toBe(false);
+		expect(await connectsFrom("http://localhost.evil.example")).toBe(false);
+		expect(await connectsFrom("null")).toBe(false);
+		expect(await connectsFrom("https://design.example.com")).toBe(true);
 	});
 });

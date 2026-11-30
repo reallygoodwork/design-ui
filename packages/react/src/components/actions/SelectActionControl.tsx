@@ -1,4 +1,4 @@
-import type { TokenType } from "@design-ui/core";
+import type { TokenType } from "@reallygoodwork/design-ui-core";
 import { usePropertyAccess } from "../../hooks/useAllowed";
 import { useBreakpointCss } from "../../hooks/useBreakpointCss";
 import { Select } from "../common/Select";

@@ -4,7 +4,7 @@ import {
 	type LayerDefinition,
 	type RenderableDocument,
 	type TokenMode,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useId, useMemo } from "react";
 
 /**

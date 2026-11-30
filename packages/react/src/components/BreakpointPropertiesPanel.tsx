@@ -1,5 +1,5 @@
 import { Input } from "@base-ui/react/input";
-import { isPrimaryBreakpoint } from "@design-ui/core";
+import { isPrimaryBreakpoint } from "@reallygoodwork/design-ui-core";
 import { useSelectedBreakpoint } from "../hooks/useActiveBreakpoint";
 import { useDesignerContext } from "../hooks/useDesignerContext";
 import { NumberFieldActionControl } from "./actions/NumberFieldActionControl";

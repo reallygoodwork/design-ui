@@ -5,7 +5,7 @@
  */
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@design-ui/react/styles.css";
+import "@reallygoodwork/design-ui-react/styles.css";
 import "./host.css";
 import {
 	CSSPanel,
@@ -23,7 +23,7 @@ import {
 	PaneLayerTree,
 	RulesPanel,
 	Tabs,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { demoBreakpoints, demoLayers, demoRules } from "../../src/demo/design";
 import { demoTokenDimensions, demoTokens } from "../../src/demo/tokens";
 

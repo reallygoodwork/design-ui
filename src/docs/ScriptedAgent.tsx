@@ -1,6 +1,14 @@
-import { AGENT, type Rejection, type Rule } from "@design-ui/core";
-import type { Action, Layer } from "@design-ui/react";
-import { cn, DesignerContext, useHistory } from "@design-ui/react";
+import {
+	AGENT,
+	type Rejection,
+	type Rule,
+} from "@reallygoodwork/design-ui-core";
+import type { Action, Layer } from "@reallygoodwork/design-ui-react";
+import {
+	cn,
+	DesignerContext,
+	useHistory,
+} from "@reallygoodwork/design-ui-react";
 import { IconPlayerPlay, IconRefresh } from "@tabler/icons-react";
 import { useContext, useEffect, useRef, useState } from "react";
 import { LayerStage, Sandbox } from "./Sandbox";

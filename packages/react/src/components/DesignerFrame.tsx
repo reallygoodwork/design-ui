@@ -1,4 +1,4 @@
-import { calculateBoundingBox } from "@design-ui/core";
+import { calculateBoundingBox } from "@reallygoodwork/design-ui-core";
 import { useDesignerContext } from "../hooks/useDesignerContext";
 import { BreakpointFrame } from "./BreakpointFrame";
 

@@ -1,4 +1,4 @@
-import { cn } from "@design-ui/react";
+import { cn } from "@reallygoodwork/design-ui-react";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 

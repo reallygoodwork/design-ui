@@ -7,7 +7,7 @@ import {
 	resolveToken,
 	type Token,
 	tokenFromCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconFocus2, IconMathFunction } from "@tabler/icons-react";
 import {
 	Background,

@@ -1,4 +1,4 @@
-import type { Layer } from "@design-ui/react";
+import type { Layer } from "@reallygoodwork/design-ui-react";
 import {
 	ActionColor,
 	ActionFontSize,
@@ -9,7 +9,7 @@ import {
 	ActionTextContent,
 	useDesignerAction,
 	useHistory,
-} from "@design-ui/react";
+} from "@reallygoodwork/design-ui-react";
 import { useEffect, useRef, useState } from "react";
 import { LayerStage, Sandbox } from "./Sandbox";
 

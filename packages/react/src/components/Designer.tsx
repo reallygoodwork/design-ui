@@ -5,7 +5,7 @@ import type {
 	Rule,
 	Token,
 	TokenDimensions,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import type { ReactNode } from "react";
 import { DesignerProvider } from "../context/DesignerContext";
 import { AgentLinkProvider } from "../hooks/useAgentLink";

@@ -6,7 +6,7 @@ import {
 	renameToken,
 	type Token,
 	tokenCssValue,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useCallback } from "react";
 import type { Layer } from "../lib/Types";
 import { useDesignerAction } from "./useDesignerAction";

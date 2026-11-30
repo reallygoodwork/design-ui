@@ -1,4 +1,4 @@
-import { getEffectiveStyles } from "@design-ui/core";
+import { getEffectiveStyles } from "@reallygoodwork/design-ui-core";
 import { useMemo } from "react";
 import type { CSSVars, Layer } from "../lib/Types";
 import { useDesignerContext } from "./useDesignerContext";

@@ -1,5 +1,8 @@
-import type { Token } from "@design-ui/core";
-import { describeTokenChange, revertWrites } from "@design-ui/core";
+import type { Token } from "@reallygoodwork/design-ui-core";
+import {
+	describeTokenChange,
+	revertWrites,
+} from "@reallygoodwork/design-ui-core";
 import { act, cleanup, render } from "@testing-library/react";
 import { useContext } from "react";
 import { afterEach, describe, expect, it } from "vitest";

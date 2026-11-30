@@ -1,4 +1,4 @@
-import type { Role, Rule } from "@design-ui/core";
+import type { Role, Rule } from "@reallygoodwork/design-ui-core";
 import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { DesignerProvider } from "../context/DesignerContext";

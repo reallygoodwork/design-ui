@@ -4,7 +4,7 @@ import {
 	tokenCssName,
 	tokenFromCssValue,
 	tokensToCssVars,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useMemo } from "react";
 import { useLayers } from "../../hooks/useLayers";
 import { modeAt, useTokens } from "../../hooks/useTokens";

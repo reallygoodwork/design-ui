@@ -1,5 +1,8 @@
-import type { LayerType, LayerWithStyles } from "@design-ui/react";
-import { applyCssVars } from "@design-ui/react";
+import type {
+	LayerType,
+	LayerWithStyles,
+} from "@reallygoodwork/design-ui-react";
+import { applyCssVars } from "@reallygoodwork/design-ui-react";
 import { IconTag } from "@tabler/icons-react";
 
 export const badgeLayerType = {

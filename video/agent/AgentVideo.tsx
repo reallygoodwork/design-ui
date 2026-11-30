@@ -6,7 +6,7 @@ import {
 	type Layer,
 	normalize,
 	type Rule,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	IconCheck,
 	IconLock,
@@ -30,7 +30,7 @@ import "./agent.css";
 // frames it: the app on a quiet wallpaper, the camera pushing in on each
 // moment. Three of the agent's changes are refused by the page's rules.
 // The refusals are real: every message comes from the rules engine in
-// @design-ui/core, checked as an agent.
+// @reallygoodwork/design-ui-core, checked as an agent.
 
 // ---------------------------------------------------------------------------
 // The page, its rules, and what the engine says about each attempt

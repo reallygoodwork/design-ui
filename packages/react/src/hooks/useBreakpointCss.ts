@@ -2,7 +2,7 @@ import {
 	getEffectiveStyles,
 	getPropertyValue,
 	isPrimaryBreakpoint,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { useCallback, useMemo } from "react";
 import type { CSSVars } from "../lib/Types";
 import { useDesignerAction } from "./useDesignerAction";

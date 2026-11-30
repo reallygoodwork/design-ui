@@ -4,7 +4,7 @@ import {
 	groupLayerPresets,
 	layerFromPreset,
 	type PresetEntry,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import { IconSearch } from "@tabler/icons-react";
 import { Command } from "cmdk";
 import { useMemo } from "react";

@@ -1,4 +1,4 @@
-import type { Token } from "@design-ui/core";
+import type { Token } from "@reallygoodwork/design-ui-core";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";

@@ -1,5 +1,5 @@
-import type { TokenTier, TokenType } from "@design-ui/core";
-import { pathProblem } from "@design-ui/core";
+import type { TokenTier, TokenType } from "@reallygoodwork/design-ui-core";
+import { pathProblem } from "@reallygoodwork/design-ui-core";
 import { useState } from "react";
 import { useTokenEditing } from "../../hooks/useTokenEditing";
 import { useTokens } from "../../hooks/useTokens";

@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu";
-import { exportHtml, exportPage } from "@design-ui/core";
+import { exportHtml, exportPage } from "@reallygoodwork/design-ui-core";
 import {
 	IconBraces,
 	IconDownload,

@@ -10,7 +10,7 @@ import {
 	handleAgentRequest,
 	type ServerEvent,
 	taskView,
-} from "@design-ui/core";
+} from "@reallygoodwork/design-ui-core";
 import {
 	createContext,
 	type ReactNode,
