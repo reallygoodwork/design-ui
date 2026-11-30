@@ -153,13 +153,14 @@ Inside the repo, imports resolve to each package's source through the `@design-u
 
 ### Publishing
 
-Releases publish from GitHub Actions when a PR is merged ([`release.yml`](.github/workflows/release.yml)):
+Releases go out when a PR is merged, and only after you approve them on npm:
 
 1. In a PR, bump `version` in all three `packages/*/package.json` files, and the `@reallygoodwork/design-ui-core` dependency in `react` and `mcp` to match.
-2. The **Release checks** job runs on the PR: lint, tests, the smoke test, and a check that each tarball holds only build output. Its run summary lists what merging will publish.
-3. Merge it. The checks run again on `main`, then a separate **Publish to npm** job publishes those exact tarballs with npm trusted publishing (no npm token anywhere) and provenance, and creates the `vX.Y.Z` GitHub release.
+2. The **Release checks** job runs on the PR. It lints, tests, smoke-tests, and checks what's in each package. Its summary lists what merging will release.
+3. Merge it. GitHub uploads the new version to npm, but it isn't public yet ([`release.yml`](.github/workflows/release.yml)).
+4. On npmjs.com, open each package's **Staged Packages** tab and click **Approve**, core first. It asks for your 2FA code, then the version goes live. **Reject** cancels it.
 
-A merge that doesn't change the version publishes nothing. `bun run publish:packages --dry-run` runs the same checks locally. `bun run publish:packages` on an up-to-date `main` is a manual fallback, and `npm publish` inside a package folder is blocked.
+A merge that doesn't change the version releases nothing. `bun run publish:packages --dry-run` runs the same checks locally.
 
 The MCP server only accepts editor connections from pages served on this machine (`localhost`, `127.0.0.1`, `*.localhost`). To let an editor on another origin connect, start it with `--allow-origin https://your.app` or set `DESIGN_UI_ALLOWED_ORIGINS`.
 

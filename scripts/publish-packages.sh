@@ -2,9 +2,9 @@
 # Checks and publishes @reallygoodwork/design-ui-core, -react and -mcp.
 #
 # Publishing normally happens in GitHub Actions (.github/workflows/release.yml):
-# merge a PR that bumps the version and the workflow publishes it. The workflow
-# runs this with --dry-run to check and pack, then publishes the packed tarballs
-# in a separate job, so every path goes through the same checks.
+# merge a PR that bumps the version and the workflow stages it on npm for a
+# maintainer to approve. The workflow runs this with --dry-run to check and
+# pack, then stages the packed tarballs in a separate job.
 #
 #   bun run publish:packages --dry-run  # all checks, publishes nothing
 #   bun run publish:packages            # local fallback: checks, asks, publishes
@@ -105,7 +105,7 @@ ok "tarballs contain only build output, schema, styles, README, LICENSE"
 names=""
 for p in "${to_publish[@]}"; do names+="\`@reallygoodwork/design-ui-$p@$version\` "; done
 if [[ "$MODE" == dry-run ]]; then
-	summary "### Release $version checks pass\n\nOn main, the release workflow publishes: $names\n\n$contents"
+	summary "### Release $version checks pass\n\nWhen this is on main, the release workflow stages these on npm for your approval: $names\n\n$contents"
 	output publish true
 	echo "Dry run: nothing published. Would publish: ${to_publish[*]}"
 	exit 0

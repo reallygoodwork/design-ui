@@ -2,13 +2,16 @@
 #
 # Every PR to main runs the release checks and its run summary says what
 # merging would publish. When a PR that bumps the version (in all three
-# package.json files) is merged, this publishes that version with npm trusted
-# publishing: no npm token is stored anywhere, and each release gets a
-# provenance record linking it to this workflow run and commit.
+# package.json files) is merged, this *stages* that version on npm: it's
+# uploaded but not public. A maintainer approves it on npmjs.com (Staged
+# Packages tab, with 2FA), and only then does it go live. So nothing reaches
+# npm users without a person saying yes.
 #
-# The checks run in a job that can't publish. Only the publish job can get an
+# It signs in with npm trusted publishing (no npm token stored anywhere), and
+# each release gets a provenance record linking it to this run and commit.
+# The checks run in a job that can't publish. Only the stage job can get an
 # npm identity, and it runs none of the repo's code or dependencies: it
-# publishes the exact tarballs the checks passed.
+# stages the exact tarballs the checks passed.
 
 name: Release
 
@@ -56,16 +59,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  publish:
-    name: Publish to npm
+  stage:
+    name: Stage on npm for approval
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.publish == 'true'
     runs-on: ubuntu-latest
-    # Add required reviewers to this environment in the repo settings to
-    # approve each release by hand. npm's trusted publisher is tied to it.
+    # npm's trusted publisher is tied to this environment name.
     environment: npm
     permissions:
-      contents: write # the release tag and GitHub release
       id-token: write # npm trusted publishing and provenance
     env:
       VERSION: ${{ needs.check.outputs.version }}
@@ -74,31 +75,33 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - name: Use an npm that supports trusted publishing
-        run: npm install --global npm@11.6.2
+      - name: Use an npm that supports staged publishing (11.15.0 or later)
+        run: npm install --global npm@11.21.3
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: packages
           path: packs
-      - name: Publish
+      - name: Stage
         run: |
           set -euo pipefail
-          # core first: react and mcp depend on it.
+          staged=""
           for p in core react mcp; do
             [[ " $PACKAGES " == *" $p "* ]] || continue
             name="@reallygoodwork/design-ui-$p"
             tarball="packs/reallygoodwork-design-ui-$p-$VERSION.tgz"
             [[ -f "$tarball" ]] || { echo "Missing $tarball"; exit 1; }
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then
-              echo "$name@$VERSION is already on npm, skipping"
+              echo "$name@$VERSION is already live on npm, skipping"
               continue
             fi
-            npm publish "$tarball" --access public --provenance
+            npm stage publish "$tarball" --access public --provenance
+            staged+="- \`$name@$VERSION\`"$'\n'
           done
-      - name: Tag and create the GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+          {
+            echo "### Staged $VERSION: waiting for your approval"
+            echo
+            echo "$staged"
+            echo "Nothing is public yet. To release, open each package on npmjs.com,"
+            echo "go to the **Staged Packages** tab and click **Approve** (asks for 2FA)."
+            echo "Approve **core first**: react and mcp need it. To cancel, click **Reject**."
+          } >> "$GITHUB_STEP_SUMMARY"
