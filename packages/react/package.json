@@ -1,6 +1,6 @@
 {
 	"name": "@reallygoodwork/design-ui-react",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "React components for an editor that works on the design format: canvas, layer tree, style controls, tokens, rules and activity.",
 	"license": "MIT",
 	"repository": {
@@ -43,7 +43,7 @@
 		"react-dom": "^18.2.0 || ^19.0.0"
 	},
 	"dependencies": {
-		"@reallygoodwork/design-ui-core": "0.1.0",
+		"@reallygoodwork/design-ui-core": "0.1.1",
 		"@base-ui/react": "^1.9.0",
 		"@tabler/icons-react": "^3.50.0",
 		"@xyflow/react": "^12.12.1",

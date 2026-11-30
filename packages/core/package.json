@@ -1,6 +1,6 @@
 {
 	"name": "@reallygoodwork/design-ui-core",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "The design format: document types, actions, rules, validation, tokens and export, with no UI.",
 	"license": "MIT",
 	"repository": {

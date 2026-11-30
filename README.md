@@ -11,18 +11,8 @@ The docs explain each part with live examples: run `bun run dev` and open `http:
 
 ## Use it in your app
 
-The packages aren't on npm yet. Build and pack them, then install the tarballs:
-
 ```bash
-git clone <repository-url>
-cd design-ui
-bun install
-bun run build:packages
-bun run pack:packages
-```
-
-```bash
-npm install ./design-ui/.packs/reallygoodwork-design-ui-core-0.1.0.tgz ./design-ui/.packs/reallygoodwork-design-ui-react-0.1.0.tgz ./design-ui/.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz
+npm install @reallygoodwork/design-ui-core @reallygoodwork/design-ui-react
 ```
 
 Import the stylesheet once (see [Styling the editor in your app](#styling-the-editor-in-your-app)), then add an editor with rules:

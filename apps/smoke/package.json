@@ -10,9 +10,9 @@
 		"mcp": "design-ui-mcp"
 	},
 	"dependencies": {
-		"@reallygoodwork/design-ui-core": "file:../../.packs/reallygoodwork-design-ui-core-0.1.0.tgz",
-		"@reallygoodwork/design-ui-mcp": "file:../../.packs/reallygoodwork-design-ui-mcp-0.1.0.tgz",
-		"@reallygoodwork/design-ui-react": "file:../../.packs/reallygoodwork-design-ui-react-0.1.0.tgz",
+		"@reallygoodwork/design-ui-core": "file:../../.packs/reallygoodwork-design-ui-core-0.1.1.tgz",
+		"@reallygoodwork/design-ui-mcp": "file:../../.packs/reallygoodwork-design-ui-mcp-0.1.1.tgz",
+		"@reallygoodwork/design-ui-react": "file:../../.packs/reallygoodwork-design-ui-react-0.1.1.tgz",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},

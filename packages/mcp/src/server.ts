@@ -300,7 +300,7 @@ const run = (method: string, params?: unknown) =>
 	ask(method, params).then(text, failed);
 
 const server = new McpServer(
-	{ name: "design-ui", version: "0.1.0" },
+	{ name: "design-ui", version: "0.1.1" },
 	{
 		instructions: [
 			"Design UI is a design editor. A designer leaves tasks on layers and tokens and can assign them to you.",
